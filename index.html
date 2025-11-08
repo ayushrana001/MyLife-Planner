@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyLife Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="title">My Life Planner</h1>
+    <p class="tagline">The smartest way to manage your day.</p>
+
+    <!-- Add Task Form -->
+    <form id="task-form" class="task-form">
+      <input type="text" id="task-input" placeholder="Enter task..." required>
+      <input type="date" id="due-input">
+      <select id="priority-select">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button type="submit" class="btn add-btn">Add</button>
+    </form>
+
+    <!-- Filters & Search -->
+    <div class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <input type="text" id="search-input" class="search" placeholder="Search...">
+    </div>
+
+    <!-- Tasks -->
+    <ul id="task-list" class="task-list"></ul>
+
+    <div class="bottom">
+      <span id="task-count" class="task-count">0 tasks</span>
+      <button id="clear-completed" class="btn danger">Clear Completed</button>
+    </div>
+
+    <div class="import-export">
+      <button id="export-btn" class="btn">Export</button>
+      <button id="import-btn" class="btn">Import</button>
+      <input type="file" id="import-file" hidden accept="application/json">
+    </div>
+  </div>
+
+  <!-- Template -->
+  <template id="task-template">
+    <li class="task-item">
+      <input type="checkbox" class="toggle-complete">
+      <span class="task-title"></span>
+      <span class="task-due"></span>
+      <span class="task-priority"></span>
+      <button class="edit-btn">✎</button>
+      <button class="delete-btn">🗑</button>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
